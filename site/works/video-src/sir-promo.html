@@ -1,0 +1,81 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:F;font-weight:700;src:url(file:///home/user/djai/site/works/sir/fonts/FrankRuhlLibre-700.woff2)}
+@font-face{font-family:F;font-weight:900;src:url(file:///home/user/djai/site/works/sir/fonts/FrankRuhlLibre-900.woff2)}
+@font-face{font-family:H;font-weight:400;src:url(file:///home/user/djai/site/works/sir/fonts/Heebo-400.woff2)}
+@font-face{font-family:H;font-weight:500;src:url(file:///home/user/djai/site/works/sir/fonts/Heebo-500.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#1C1917;font-family:H,Arial,sans-serif;direction:rtl;color:#F4F2EE}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#1C1917}
+.sc{position:absolute;inset:0;opacity:0}
+.mk{display:inline-block;overflow:hidden;vertical-align:top}
+.mk span{display:block;will-change:transform}
+.big{font-family:F,serif;font-weight:900;letter-spacing:-.03em;line-height:1}
+</style></head><body><div id="stage">
+<div class="sc" id="s1">
+  <div style="position:absolute;inset:0;display:grid;place-items:center">
+    <div class="big" style="font-size:380px;display:flex;gap:6px;direction:rtl;height:380px;overflow:visible">
+      <span class="mk" style="height:380px"><span id="c1">ח</span></span><span class="mk" style="height:380px"><span id="c2">ו</span></span><span class="mk" style="height:380px"><span id="c3">מ</span></span><span class="mk" style="height:380px"><span id="c4">ר</span></span>
+    </div></div>
+  <div id="s1s" style="position:absolute;bottom:56px;left:0;right:0;text-align:center;font-size:30px;color:#B4ADA6">סדנת חרס של ערב אחד, בתל אביב</div>
+</div>
+<div class="sc" id="s2">
+  <div style="position:absolute;right:96px;top:150px;width:520px">
+    <div class="big" id="w1" style="font-size:112px">גוש חימר.</div>
+    <div class="big" id="w2" style="font-size:112px;margin-top:6px">גלגל.</div>
+    <div class="big" id="w3" style="font-size:112px;margin-top:6px">שתי ידיים.</div>
+  </div>
+  <svg id="art" viewBox="0 0 560 560" width="560" height="560" style="position:absolute;left:96px;top:80px"><ellipse cx="280" cy="470" rx="250" ry="48" fill="#34302D"/><ellipse cx="280" cy="458" rx="250" ry="48" fill="#4a4540"/><ellipse cx="280" cy="458" rx="214" ry="38" fill="#292524"/><path id="clay" fill="#9b8a78"/><ellipse id="rim" fill="#b8a690"/><ellipse id="in" fill="#6f6254"/><g id="lines"></g></svg>
+</div>
+<div class="sc" id="s3">
+  <div id="ticket" style="position:absolute;left:190px;top:170px;width:900px;height:380px;background:#F4F2EE;color:#1C1917;display:grid;grid-template-columns:3fr 1fr">
+    <div style="padding:44px 52px;display:grid;align-content:center;gap:16px"><div class="big" style="font-size:66px;max-width:15ch">ערב אחד, קערה מחרס</div><div style="font-size:28px;line-height:1.4">שלוש שעות על הגלגל.<br>הקערה אצלך אחרי שבועיים.</div><div id="tk" style="font-size:30px;font-weight:500">190 ₪</div></div>
+    <div style="background:#3652F0;color:#fff;border-right:6px dotted #1C1917;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center"><div class="big" style="font-size:150px">3</div><div class="big" style="font-size:34px;font-weight:700">בדצמבר</div><div style="font-size:24px;margin-top:6px">חמישי, 19:00</div></div>
+    <i style="position:absolute;right:calc(25% - 24px);top:-24px;width:48px;height:48px;border-radius:50%;background:#1C1917"></i><i style="position:absolute;right:calc(25% - 24px);bottom:-24px;width:48px;height:48px;border-radius:50%;background:#1C1917"></i>
+  </div>
+</div>
+<div class="sc" id="s4" style="background:#3652F0">
+  <div style="position:absolute;inset:0;display:grid;place-items:center"><div class="big" id="e1" style="font-size:340px;color:#F4F2EE">חומר</div></div>
+  <div id="e2" style="position:absolute;bottom:60px;left:0;right:0;text-align:center;font-size:44px;color:#fff;font-weight:500">הזמנת מקום באתר</div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const e3=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,k)=>a+(b-a)*k;
+// clay profiles: radius as function of y (0 bottom..1 top), height scaled
+function profile(s){ // s 0 lump -> .5 cylinder/cone -> 1 bowl
+  const pts=[];const N=28;
+  for(let i=0;i<=N;i++){const y=i/N;
+    const lump=Math.sqrt(Math.max(0,1-Math.pow(2*y-1,2)))*0.78+0.06;
+    const cone=0.44*(1-y*0.82)+0.06*(y<.1?y*5:1);
+    const bowl=0.36+0.64*Math.pow(y,1.5);
+    let r=s<.5?lerp(lump,cone,s/.5):lerp(cone,bowl,(s-.5)/.5);
+    pts.push([y,r]);}
+  const h=s<.5?lerp(150,290,s/.5):lerp(290,170,(s-.5)/.5);
+  const w=s<.5?lerp(150,120,s/.5):lerp(120,170,(s-.5)/.5);
+  return {pts,h,w};}
+function drawClay(s,spin){
+  const {pts,h,w}=profile(s);const cx=280,base=450;
+  const right=pts.map(([y,r])=>[cx+r*w, base-y*h]);const left=pts.slice().reverse().map(([y,r])=>[cx-r*w, base-y*h]);
+  $('clay').setAttribute('d','M'+right.concat(left).map(p=>p.join(',')).join('L')+'Z');
+  const top=pts[pts.length-1],rr=top[1]*w;$('rim').setAttribute('cx',cx);$('rim').setAttribute('cy',base-h);$('rim').setAttribute('rx',rr);$('rim').setAttribute('ry',Math.max(4,rr*.2));
+  const open=clamp((s-.55)/.3);$('in').setAttribute('cx',cx);$('in').setAttribute('cy',base-h+2);$('in').setAttribute('rx',rr*.82*open);$('in').setAttribute('ry',Math.max(0,rr*.2*.82*open));
+  // spin lines (rotating wheel feel)
+  let g='';for(let i=0;i<7;i++){const y=(i+((spin*0.9)%1))/7;const k=y;const [,r]=pts[Math.min(pts.length-1,Math.floor(k*pts.length))];g+=`<ellipse cx="${cx}" cy="${base-k*h}" rx="${r*w}" ry="${r*w*.2}" fill="none" stroke="#4a4036" stroke-width="2" opacity=".35"/>`;}
+  $('lines').innerHTML=g;
+}
+window.render=function(t){
+ const S=[[0,2.6,'s1'],[2.4,8.8,'s2'],[8.6,11.9,'s3'],[11.7,14.2,'s4']];S.forEach(([a,b,id])=>$(id).style.opacity=(t>=a&&t<b)?1:0);
+ // s1
+ [['c1',.2],['c2',.35],['c3',.5],['c4',.65]].forEach(([id,d])=>{const k=e3(seg(t,d,d+.9));$(id).style.transform=`translateY(${(1-k)*480}px)`});
+ $('s1s').style.opacity=e3(seg(t,1.3,2));$('s1').style.opacity=t<2.6?(t>2.2?1-seg(t,2.2,2.6):1):0;
+ // s2
+ [['w1',2.7],['w2',3.5],['w3',4.3]].forEach(([id,d])=>{const k=e3(seg(t,d,d+.7));const el=$(id);el.style.opacity=k;el.style.transform=`translateX(${(1-k)*-60}px)`});
+ const s=eio(seg(t,3.0,7.4));drawClay(s,Math.max(0,(t-2.4))*1.6);
+ $('art').style.transform=`translateY(${(1-e3(seg(t,2.4,3.2)))*80}px)`;$('art').style.opacity=e3(seg(t,2.4,3.0));
+ // s3
+ const k3=e3(seg(t,8.8,9.8));$('ticket').style.transform=`translateY(${(1-k3)*600}px) rotate(${(1-k3)*-5}deg)`;
+ // s4
+ const k4=e3(seg(t,11.8,12.6));$('e1').style.transform=`scale(${.9+.1*k4})`;$('e1').style.opacity=k4;$('e2').style.opacity=e3(seg(t,12.5,13.2));
+}
+</script></body></html>

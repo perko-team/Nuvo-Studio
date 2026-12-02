@@ -1,0 +1,45 @@
+{
+  "business": {
+    "name": "Nuvo Studio",
+    "id": "513000000",
+    "phone": "050-0000000",
+    "email": "hello@example.co.il",
+    "address": "תל אביב",
+    "logo": "",
+    "color": "#FF6A1F",
+    "font": "Google Sans"
+  },
+  "client": {
+    "name": "חברת לקוח בע״מ",
+    "contact": "ישראל ישראלי",
+    "id": "",
+    "address": ""
+  },
+  "quote": {
+    "number": "2026-001",
+    "date": "",
+    "title": "בניית אתר תדמית",
+    "valid_days": 14,
+    "vat_percent": 18,
+    "prices_include_vat": false,
+    "payment_terms": "50% מקדמה, 50% בסיום העבודה. תשלום בהעברה בנקאית, שוטף + 30.",
+    "notes": "זמן אספקה משוער: 4 שבועות מאישור ההצעה."
+  },
+  "items": [
+    {
+      "description": "עיצוב ואפיון",
+      "qty": 1,
+      "unit_price": 3000
+    },
+    {
+      "description": "פיתוח האתר",
+      "qty": 1,
+      "unit_price": 6000
+    },
+    {
+      "description": "תחזוקה חודשית",
+      "qty": 3,
+      "unit_price": 400
+    }
+  ]
+}

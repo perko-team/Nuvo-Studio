@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חומר - סדנת חרס בתל אביב</title>
+<meta name="description" content="חומר היא סדנת חרס של ערב אחד: יוצרים קערה על הגלגל ואוספים אותה אחרי שבועיים, מזוגגת. דף קונספט של Nuvo Studio.">
+<style>
+/* Layout: the page is the evening's ticket. The hero is the ticket, pricing is the receipt, contact is the coupon. */
+@font-face{font-family:"Frank Ruhl Libre";font-weight:500;font-display:swap;src:url(fonts/FrankRuhlLibre-500.woff2) format("woff2")}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(fonts/FrankRuhlLibre-700.woff2) format("woff2")}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:900;font-display:swap;src:url(fonts/FrankRuhlLibre-900.woff2) format("woff2")}
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url(fonts/Heebo-400.woff2) format("woff2")}
+@font-face{font-family:Heebo;font-weight:500;font-display:swap;src:url(fonts/Heebo-500.woff2) format("woff2")}
+:root{
+  --bg:#1C1917; --surface:#292524; --surface-2:#34302D; --ink:#F6F7F5; --muted:#B4ADA6;
+  --paper:#F6F7F5; --paper-ink:#1C1917; --accent:#3652F0; --accent-ink:#FFFFFF;
+  --serif:"Frank Ruhl Libre","David Libre",Georgia,serif; --sans:Heebo,Arial,sans-serif;
+  --m:clamp(16px,2.6vw,40px);
+  --s-small:15px; --s-body:18px; --s-lead:clamp(20px,1.8vw,24px); --s-h3:clamp(26px,2.6vw,36px); --s-head:clamp(36px,4.4vw,64px); --s-display:clamp(36px,4.6vw,64px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;direction:rtl}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--s-body)/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gut{padding-left:max(var(--m),env(safe-area-inset-left,0px));padding-right:max(var(--m),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border:0;border-radius:0;background:var(--accent);color:var(--accent-ink);font:500 var(--s-body)/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background-color .2s}
+.btn:hover{background:#4C66FF;transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+
+.bar{display:flex;align-items:center;gap:32px;min-height:76px}
+.logo{font:900 var(--s-h3)/1 var(--serif);text-decoration:none;letter-spacing:-.02em}
+.bar nav{display:flex;gap:28px;margin-inline-start:24px}
+.bar nav a{text-decoration:none;color:var(--muted);transition:color .2s}.bar nav a:hover{color:var(--ink)}
+.bar .btn{margin-inline-start:auto;min-height:44px;padding:8px 22px}
+
+/* the ticket */
+.hero{padding-block:clamp(16px,4vw,48px) 0}
+.t-main{padding:clamp(24px,3.4vw,48px);display:grid;gap:20px;align-content:center;justify-items:start}
+.ticket h1{font-size:var(--s-display);font-weight:900;line-height:1.04;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
+.t-main .lead{font-size:var(--s-lead);line-height:1.45;max-width:36ch}
+.dates{display:flex;flex-wrap:wrap;gap:8px}
+.dates button{min-height:48px;padding:6px 18px;border:0;background:#E4E0DA;color:var(--paper-ink);cursor:pointer;font-weight:500;transition:background-color .2s,color .2s,transform .15s}
+.dates button:hover{background:#D5D0C8}
+.dates button[aria-pressed=true]{background:var(--paper-ink);color:#fff}
+.dates button:active{transform:scale(.96)}
+
+.film{margin-top:clamp(40px,5vw,72px)}
+.film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--surface)}
+.film p{margin-top:12px;color:var(--muted);font-size:var(--s-small)}
+
+/* sections */
+.sec{padding-top:clamp(96px,12vw,200px)}
+.sec>h2,.head h2{font-size:var(--s-head);font-weight:900;line-height:1.02;letter-spacing:-.02em;max-width:12ch}
+
+/* list: filled bar rows next to a picture */
+.list{display:grid;grid-template-columns:5fr 6fr;gap:var(--m);align-items:stretch}
+.bars{display:grid;gap:8px;margin-top:40px;max-width:600px}
+.bars li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;min-height:112px;padding:0 28px;background:var(--surface);transition:background-color .25s}
+.bars li:nth-child(even){background:var(--surface-2)}
+.bars li:hover{background:var(--accent)}
+.bars b{font:700 var(--s-h3)/1 var(--serif)}
+.bars span{font-size:var(--s-body);color:var(--muted);font-variant-numeric:tabular-nums}
+.bars li:hover span{color:#fff}
+.list-note{margin-top:28px;max-width:34ch;font-size:var(--s-lead);line-height:1.45}
+.pic{margin:0}
+.pic img{display:block;width:100%;height:100%;min-height:420px;object-fit:cover}
+.pic figcaption{margin-top:10px;font-size:var(--s-small);color:var(--muted)}
+
+/* the evening: drag row */
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--m);margin-top:48px;align-items:stretch}
+.row>li{display:flex;flex-direction:column;gap:12px}
+.row h3{font-size:var(--s-h3);line-height:1.1}
+.row p{max-width:26ch}
+.row li:nth-child(2) .art{margin-top:56px}.row li:nth-child(3) .art{margin-top:24px}.row li:nth-child(4) .art{margin-top:88px}.row li:nth-child(5) .art{margin-top:40px}
+.art{margin-top:auto;aspect-ratio:4/5;height:auto;background:var(--surface);display:block;width:100%;object-fit:cover}
+.art.blue{background:var(--accent)}
+
+/* receipt */
+.receipt-w{display:grid;grid-template-columns:6fr 5fr;gap:var(--m);align-items:start}
+.receipt{background:var(--paper);color:var(--paper-ink);padding:40px 40px 56px;max-width:560px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),95% 100%,90% calc(100% - 16px),85% 100%,80% calc(100% - 16px),75% 100%,70% calc(100% - 16px),65% 100%,60% calc(100% - 16px),55% 100%,50% calc(100% - 16px),45% 100%,40% calc(100% - 16px),35% 100%,30% calc(100% - 16px),25% 100%,20% calc(100% - 16px),15% 100%,10% calc(100% - 16px),5% 100%,0 calc(100% - 16px))}
+.receipt h2{font-size:var(--s-head);font-weight:900;margin-bottom:56px}
+.receipt dl{display:grid;gap:0}
+.receipt .line{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:4px dotted #CFC9C0;font-variant-numeric:tabular-nums}
+.receipt .line:last-child{border-bottom:0}
+.receipt .total{margin-top:56px;padding-top:0;font:900 var(--s-head)/1 var(--serif)}
+.receipt .btn{margin-top:28px;width:100%}
+.p-note{display:grid;gap:20px;align-content:start}
+.p-note p{font-size:var(--s-lead);line-height:1.45;max-width:30ch}
+
+/* faq: reading text */
+.faq{display:grid;grid-template-columns:5fr 6fr;gap:var(--m);align-items:start}
+.reading{max-width:62ch;display:grid;gap:36px;margin-top:40px}
+.reading h3{font-size:var(--s-h3);margin-bottom:8px}
+
+/* contact: a coupon to clip out */
+.coupon{background:var(--paper);color:var(--paper-ink);padding:clamp(28px,4vw,56px);border:4px dotted var(--bg);outline:4px solid var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:var(--m);align-items:start}
+.coupon h2{font-size:var(--s-head);font-weight:900;max-width:9ch}
+.coupon p.s{margin-top:16px;font-size:var(--s-lead);line-height:1.45;max-width:26ch}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:500}
+input,select{height:52px;padding:0 16px;border:0;background:#E4E0DA;color:var(--paper-ink);border-radius:0;font-size:var(--s-body)}
+input::placeholder{color:#5f5953}
+.coupon .btn{width:100%}
+#sent{min-height:1.6em;color:#2a3fb5;font-weight:500}
+.credits{margin-top:clamp(64px,8vw,120px);padding-bottom:40px;font-size:var(--s-body);color:var(--muted);line-height:1.7;max-width:68ch}
+.credits a{color:var(--ink)}
+.foot-b{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:32px;font-size:var(--s-body);color:var(--muted)}
+
+.rise{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s var(--ease)}.rise.in{opacity:1;transform:none}
+@media (max-width:1000px){.row{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:820px){
+  .bar nav{display:none}
+  .ticket{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .ticket::before,.ticket::after{inset-inline-end:auto;inset-inline-start:-20px;top:auto;bottom:auto}
+  .ticket::before{top:calc(100% - 150px - 20px);inset-inline-start:-20px}.ticket::after{top:calc(100% - 150px - 20px);inset-inline-start:auto;inset-inline-end:-20px;bottom:auto}
+  .t-stub{border-inline-start:0;border-top:4px dotted var(--bg);grid-template-columns:auto 1fr;justify-items:start;text-align:start;column-gap:20px;min-height:150px;padding:16px 24px}
+  .t-main{padding-bottom:64px}
+  .t-stub .d{grid-row:span 3;font-size:64px}
+  .t-stub .w,.t-stub .seats{margin-top:0}
+  .list,.receipt-w,.faq,.coupon{display:block}
+  .pic{margin-top:32px}.pic img{min-height:260px}
+  .receipt{margin-bottom:32px;padding:28px 24px 48px}
+  .faq .pic{display:none}
+  .row{grid-template-columns:1fr 1fr}
+  .row .art{margin-top:16px!important}
+  form{margin-top:28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{opacity:1;transform:none;transition:none}}
+
+/* realistic ticket */
+.ticket-wrap{perspective:1400px;padding-block:clamp(8px,2vw,24px);filter:drop-shadow(0 26px 28px rgba(0,0,0,.45));/* taste-skill-ignore: a real paper ticket lying on the table */}
+.ticket{position:relative;display:grid;grid-template-columns:3fr 1fr;width:min(1160px,100%);margin-inline:auto;background-color:#F5F5F2;color:var(--paper-ink);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .06 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");transform:rotate(-1deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease)}
+.ticket::before,.ticket::after{content:"";position:absolute;inset-inline-end:calc(25% - 22px);width:44px;height:44px;border-radius:50%;background:var(--bg);z-index:3}
+.ticket::before{top:-22px}.ticket::after{bottom:-22px}
+.t-main{padding:clamp(24px,3.4vw,52px);display:grid;gap:20px;align-content:center;justify-items:start;transition:clip-path .4s}
+.ticket h1{max-width:16ch}
+.fields{display:grid;gap:14px;width:100%}
+.f{display:grid;gap:6px}
+.fl{font-size:var(--s-small);color:#5f5953;font-weight:500}
+.wheels button{min-width:48px;padding:6px 0}
+input[type=text]{height:52px;padding:0 16px;border:0;background:#E4E0DA;color:var(--paper-ink);font-size:var(--s-body);width:min(100%,320px)}
+.t-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.undo{background:none;border:0;padding:6px 0;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--paper-ink)}
+.t-stub{position:relative;background:var(--accent);color:#fff;border-inline-start:8px dotted var(--bg);display:grid;align-content:center;transform-origin:100% 0;transition:transform .9s var(--ease),opacity .6s .5s}
+.stub-in{display:grid;justify-items:center;gap:4px;text-align:center;padding:20px 12px}
+.t-stub .d{font:900 clamp(80px,9vw,140px)/.9 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.t-stub .m{font:700 var(--s-lead)/1 var(--serif)}
+.t-stub .w{margin-top:6px}
+.who,.whl{font-weight:500;margin-top:8px}
+.who{max-width:14ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-stub .seats{margin-top:10px;padding:6px 12px;background:#fff;color:var(--accent);font-weight:500;font-size:var(--s-small)}
+.code{display:flex;gap:2px;height:48px;align-items:stretch;margin-top:14px;direction:ltr}
+.code i{display:block;background:#fff}
+.no{font-size:var(--s-small);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+
+.stub-ghost{display:none}
+
+/* wheel */
+.wheel-w{display:grid;grid-template-columns:6fr 5fr;gap:var(--m);align-items:center}
+.wheel-stage svg{display:block;width:100%;height:auto}
+.wheel-c{display:grid;gap:24px;align-content:center;justify-items:start}
+.wheel-h{font-size:var(--s-head);font-weight:900;line-height:1.02;margin-bottom:40px;max-width:12ch}
+.wheel-c .lead{font-size:var(--s-lead);line-height:1.45;max-width:30ch}
+.rng{display:grid;gap:10px;width:100%;max-width:420px;font-weight:500}
+.rng input{width:100%;height:40px;cursor:pointer;accent-color:var(--accent);direction:rtl}
+.reads{display:flex;gap:28px;flex-wrap:wrap}
+.reads div{display:flex;flex-direction:column-reverse;gap:2px}.reads dt{color:var(--muted);font-size:var(--s-small)}.reads dd{font:700 var(--s-h3)/1 var(--serif)}
+.glazes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.glazes span{font-weight:500;margin-inline-end:8px}
+.glazes button{min-height:44px;padding:6px 16px;border:0;background:var(--surface-2);color:var(--ink);cursor:pointer;font-weight:500;transition:background-color .2s,transform .15s}
+.glazes button:hover{background:#44403c}
+.glazes button[aria-pressed=true]{background:var(--ink);color:var(--paper-ink)}
+.glazes button:active{transform:scale(.96)}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:44px;height:44px;border:0;background:#E4E0DA;color:var(--paper-ink);font-size:24px;cursor:pointer;transition:background-color .2s,transform .15s}
+.stepper button:hover{background:#D5D0C8}.stepper button:active{transform:scale(.94)}
+.stepper span{min-width:1.4em;text-align:center;font-weight:500}
+@media (max-width:820px){
+  .ticket{grid-template-columns:1fr;transform:none}
+  .ticket::before,.ticket::after{inset-inline-end:auto;inset-inline-start:-22px;top:auto;bottom:auto}
+  .ticket::before{top:calc(100% - 270px - 22px)}.ticket::after{top:calc(100% - 270px - 22px);inset-inline-start:auto;inset-inline-end:-22px}
+  .t-stub{border-inline-start:0;border-top:8px dotted var(--bg);min-height:270px}
+    .wheel-w{display:block}.wheel-c{margin-top:28px}
+}
+@media (prefers-reduced-motion:reduce){.ticket,.t-stub{transition:none}}
+
+.coupon{grid-template-columns:1fr 1fr auto}
+@media (max-width:820px){.coupon{display:flex;flex-direction:column;gap:32px}.dock{order:1;width:auto!important;min-height:0;border:0;align-self:stretch!important}.coupon>form{order:2;margin-top:0}}
+
+.rim path{fill:#FBFBF8}
+.rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
+.fly{position:fixed;z-index:80;pointer-events:none;filter:drop-shadow(0 22px 24px rgba(0,0,0,.45));/* taste-skill-ignore: a torn stub in flight */}
+.dock{order:3;position:relative;align-self:start}
+.dock .slot{height:100%;min-height:240px;display:grid;place-items:center;text-align:center;padding:20px;background:#E4E0DA;color:#5f5953;font-weight:500}
+.dock.landed .slot{display:none}
+.dock .fly{filter:drop-shadow(0 10px 12px rgba(0,0,0,.25));/* taste-skill-ignore: a torn stub */}
+.ticket.clone{pointer-events:none}
+</style>
+</head>
+<body>
+<header class="bar gut">
+  <a class="logo" href="#top" aria-label="חומר, לראש הדף">חומר</a>
+  <nav aria-label="ראשי"><a href="#wheel">הגלגל</a><a href="#make">מה יוצרים</a><a href="#evening">הערב</a><a href="#price">מחיר</a><a href="#faq">שאלות</a></nav>
+  <a class="btn" href="#book">הזמנת מקום</a>
+</header>
+
+<main id="top">
+<section class="hero gut" aria-labelledby="h1">
+  <div class="ticket-wrap">
+    <div class="ticket" id="ticket">
+      <div class="t-main">
+        <h1 id="h1">ערב אחד, קערה מחרס שיצרת בעצמך</h1>
+        <p class="lead">סדנת חרס של שלוש שעות בקבוצות של שמונה. יוצרים קערה על הגלגל, ואוספים אותה אחרי שבועיים, מזוגגת ושרופה.</p>
+        <div class="fields">
+          <div class="f"><span class="fl">תאריך</span><div class="dates" role="group" aria-label="בחירת תאריך" id="dates"></div></div>
+          <div class="f"><span class="fl">גלגל</span><div class="dates wheels" role="group" aria-label="בחירת גלגל" id="wheels"></div></div>
+          <label class="f" for="t-name"><span class="fl">השם שיודפס על הכרטיס</span><input id="t-name" type="text" maxlength="14" placeholder="השם שלך" autocomplete="off"></label>
+        </div>
+        <div class="t-actions"><button class="btn" id="tear" type="button">קרעו את הכרטיס והזמינו</button><button class="undo" id="undo" type="button" hidden>להדביק חזרה</button></div>
+      </div>
+      <div class="t-stub" id="stub" aria-live="polite">
+        <div class="stub-in">
+          <div class="d" id="t-d">3</div>
+          <div class="m" id="t-m">בדצמבר</div>
+          <div class="w" id="t-w">חמישי, 19:00</div>
+          <div class="who" id="t-who">על שם: ______</div>
+          <div class="whl" id="t-wh">גלגל 1</div>
+          <div class="seats" id="t-s">נשארו 3 מקומות</div>
+          <div class="code" id="code" aria-hidden="true"></div>
+          <div class="no" id="t-no">מס׳ 000341</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gut" id="book" aria-labelledby="h-book">
+  <div class="coupon">
+    <aside class="dock" id="dock" aria-label="הגדם שלך"><div class="slot">הגדם שלך יגיע לכאן אחרי הקריעה</div></aside>
+    <div><h2 id="h-book">הזמנת מקום</h2><p class="s">שולחים פרטים, ונחזור אליכם עם אישור ופרטי הגעה.</p></div>
+    <form id="form" novalidate>
+      <label for="f-name">שם<input id="f-name" type="text" autocomplete="name" placeholder="השם שלך"></label>
+      <label for="f-tel">טלפון<input id="f-tel" type="tel" autocomplete="tel" placeholder="050-0000000"></label>
+      <label for="f-date">תאריך<select id="f-date"></select></label>
+      <button class="btn" type="submit">שלחו בקשה</button>
+      <p id="sent" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="film gut" aria-label="הערב בסרטון">
+  <video id="film-v" muted loop playsinline preload="metadata" controls poster="assets/sir-poster.jpg"><source src="assets/sir-promo.mp4" type="video/mp4"></video>
+  <p>הערב בחמש עשרה שניות</p>
+</section>
+
+<section class="sec gut" id="wheel" aria-labelledby="h-wheel">
+  <h2 id="h-wheel" class="rise wheel-h">נסו על הגלגל</h2>
+  <div class="wheel-w">
+    <div class="wheel-stage"><svg id="wsvg" viewBox="0 0 600 520" role="img" aria-label="גלגל חרס עם חימר שמשתנה בהתאם למחוון"><rect width="600" height="520" fill="#292524"/><ellipse cx="300" cy="448" rx="250" ry="48" fill="#3a3532"/><ellipse cx="300" cy="436" rx="250" ry="48" fill="#4a4540"/><ellipse cx="300" cy="436" rx="214" ry="38" fill="#2b2725"/><path id="clay" fill="#9b8a78"/><path id="glz" fill="none"/><ellipse id="rim" fill="#b8a690"/><ellipse id="inn" fill="#6f6254"/><g id="lines"></g></svg></div>
+    <div class="wheel-c">
+      <p class="lead rise">מושכים את המחוון, והחימר עולה מגוש לקערה. כך נראה הערב, אבל בידיים.</p>
+      <label class="rng" for="pull"><span>משיכה</span><input id="pull" type="range" min="0" max="100" value="0" aria-valuetext="גוש חימר"></label>
+      <dl class="reads rise"><div><dt>שלב</dt><dd id="r-st">גוש חימר</dd></div><div><dt>גובה</dt><dd id="r-h">9 ס״מ</dd></div><div><dt>קוטר</dt><dd id="r-w">10 ס״מ</dd></div></dl>
+      <div class="glazes rise" role="group" aria-label="בחירת זיגוג"><span>זיגוג</span><button type="button" data-g="#3b3f45" aria-pressed="true">אפור פחם</button><button type="button" data-g="#5c7a64" aria-pressed="false">ירוק סלדון</button><button type="button" data-g="#2b4dc8" aria-pressed="false">כחול קובלט</button><button type="button" data-g="#e8e2d6" aria-pressed="false">לבן שנהב</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gut" id="make" aria-labelledby="h-make">
+  <div class="list">
+    <div>
+      <h2 id="h-make" class="rise">מה יוצרים</h2>
+      <ul class="bars rise">
+        <li><b>קערה</b><span>קוטר 14 ס״מ</span></li>
+        <li><b>כוס</b><span>גובה 9 ס״מ</span></li>
+        <li><b>צלחת קטנה</b><span>קוטר 18 ס״מ</span></li>
+        <li><b>אגרטל קטן</b><span>גובה 12 ס״מ</span></li>
+      </ul>
+      <p class="list-note rise">כל משתתף בוחר צורה אחת, ומקבל עליה הדרכה צמודה.</p>
+    </div>
+    <figure class="pic rise"><img src="assets/bowl-leach.jpg" width="1920" height="1280" loading="lazy" alt="קערה אפורה שנזרקה על הגלגל, עם פס זיגוג לבן"><figcaption>קערה שנזרקה על הגלגל, מאת ברנרד ליץ׳</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec gut" id="evening" aria-labelledby="h-ev">
+  <h2 id="h-ev" class="rise">הערב</h2>
+  <ol class="row" aria-label="שלבי הערב">
+    <li class="rise"><h3>19:00, מגיעים</h3><p>מקבלים סינר, כוס תה ומקום ליד גלגל.</p>
+      <svg class="art" viewBox="0 0 240 300" role="img" aria-label="גוש חימר על גלגל"><rect width="240" height="300" fill="#292524"/><ellipse cx="120" cy="226" rx="86" ry="18" fill="#4a4540"/><ellipse cx="120" cy="196" rx="44" ry="30" fill="#9b8a78"/><ellipse cx="120" cy="186" rx="44" ry="14" fill="#b19f8b"/></svg></li>
+    <li class="rise"><h3>19:20, מרכזים</h3><p>מרכזים את החימר על הגלגל. זה החלק הקשה, ויש מי שיעזור.</p>
+      <svg class="art" viewBox="0 0 240 300" role="img" aria-label="חימר מרוכז על הגלגל"><rect width="240" height="300" fill="#292524"/><ellipse cx="120" cy="226" rx="86" ry="18" fill="#4a4540"/><path d="M82 212C84 160 100 130 120 126C140 130 156 160 158 212Z" fill="#9b8a78"/><ellipse cx="120" cy="126" rx="14" ry="6" fill="#b19f8b"/></svg></li>
+    <li class="rise"><h3>20:10, פותחים</h3><p>פותחים את החימר ומושכים את הדפנות למעלה, עד שנוצרת קערה.</p>
+      <svg class="art" viewBox="0 0 240 300" role="img" aria-label="קערה נפתחת על הגלגל"><rect width="240" height="300" fill="#292524"/><ellipse cx="120" cy="226" rx="86" ry="18" fill="#4a4540"/><path d="M62 130H178L164 212H76Z" fill="#9b8a78"/><ellipse cx="120" cy="130" rx="58" ry="14" fill="#b19f8b"/><ellipse cx="120" cy="132" rx="46" ry="9" fill="#6f6254"/></svg></li>
+    <li class="rise"><h3>21:30, חותמים</h3><p>חותמים את הקערה בתחתית, והיא נשארת אצלנו לייבוש.</p>
+      <svg class="art blue" viewBox="0 0 240 300" role="img" aria-label="קערה מוכנה"><rect width="240" height="300" fill="#3652F0"/><path d="M54 140H186C186 190 160 220 120 220C80 220 54 190 54 140Z" fill="#F4F2EE"/><ellipse cx="120" cy="140" rx="66" ry="14" fill="#E4E0DA"/><ellipse cx="120" cy="143" rx="54" ry="9" fill="#C9C3BA"/></svg></li>
+    <li class="rise"><h3>אחרי שבועיים</h3><p>אוספים את הקערה אחרי שריפה וזיגוג.</p>
+      <img class="art" src="assets/bowl-hamada.jpg" width="1920" height="1616" loading="lazy" alt="קערת תה מזוגגת בחום כהה"></li>
+  </ol>
+</section>
+
+<section class="sec gut" id="price" aria-labelledby="h-price">
+  <div class="receipt-w">
+    <div class="receipt rise">
+      <h2 id="h-price">מחיר</h2>
+      <dl>
+        <div class="line"><dt>כמה אתם?</dt><dd class="stepper"><button type="button" id="n-dec" aria-label="פחות">−</button><span id="n" aria-live="polite">1</span><button type="button" id="n-inc" aria-label="יותר">+</button></dd></div>
+        <div class="line"><dt id="r-ws">סדנה, שלוש שעות</dt><dd id="r-w1">190 ₪</dd></div>
+        <div class="line"><dt>חימר וכלים</dt><dd>כלול</dd></div>
+        <div class="line"><dt>שריפה וזיגוג</dt><dd>כלול</dd></div>
+        <div class="line"><dt>קערה אחת, אחרי שבועיים</dt><dd>כלול</dd></div>
+        <div class="line total"><dt>סה״כ</dt><dd id="r-total">190 ₪</dd></div>
+      </dl>
+      <a class="btn" href="#book">הזמנת מקום</a>
+    </div>
+    <div class="p-note rise">
+      <p id="seat-note">עד שמונה משתתפים בכל ערב, כדי שיהיה מי שיעזור לכל גלגל.</p>
+      <figure class="pic"><img src="assets/hands-shaping.jpg" width="1024" height="686" loading="lazy" alt="ידיים מעצבות דופן של כלי חרס על גלגל מסתובב" style="min-height:300px"><figcaption>ידיים על גלגל מסתובב</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec gut" id="faq" aria-labelledby="h-faq">
+  <div class="faq">
+    <figure class="pic rise"><img src="assets/bowl-cardew.jpg" width="1920" height="1280" loading="lazy" alt="קערה עמוקה עם זיגוג חום וחריצים אנכיים"><figcaption>קערה מזוגגת, מאת מייקל קארדיו</figcaption></figure>
+    <div>
+      <h2 id="h-faq" class="rise">שאלות</h2>
+      <div class="reading rise">
+        <div><h3>צריך ניסיון?</h3><p>לא. ההדרכה צמודה, ורוב המשתתפים מגיעים בפעם הראשונה.</p></div>
+        <div><h3>מה אם הקערה נשברת?</h3><p>חימר רטוב סולח. אם הקערה קורסת באמצע, מתחילים מחדש מאותו גוש.</p></div>
+        <div><h3>מתי מקבלים את הקערה?</h3><p>אחרי שבועיים. הזמן הזה נדרש לייבוש, לשריפה ולזיגוג.</p></div>
+        <div><h3>מה ללבוש?</h3><p>בגדים שמותר ללכלך. הסינר אצלנו.</p></div>
+        <div><h3>אפשר לבוא בזוג?</h3><p>כן. כל אחד מקבל גלגל וקערה משלו.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="gut">
+  <p class="credits">תמונות: <a href="https://www.flickr.com/photos/40536074@N04/3949856872">“Shaping”</a> מאת BLW Photography, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=30889077">“Thrown Bowl”</a> מאת Bernard Leach, <a href="https://commons.wikimedia.org/w/index.php?curid=88226619">“Thrown, Combed tea bowl”</a> מאת Shoji Hamada, <a href="https://commons.wikimedia.org/w/index.php?curid=30890589">“Thrown Bowl”</a> מאת Michael Ambrose Cardew, כולן <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> דרך Wikimedia Commons. הקערות בתמונות הן יצירות מוזיאון ולא תוצר של הסדנה.</p>
+  <div class="foot-b"><span>דף קונספט שנבנה על ידי Nuvo Studio. הסדנה אינה קיימת, והפרטים לדוגמה.</span><span>חומר, 2026</span></div>
+</footer>
+</main>
+
+<script>
+(function(){
+  var $=function(x,r){return (r||document).querySelector(x)},$$=function(x,r){return Array.prototype.slice.call((r||document).querySelectorAll(x))};
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* the ticket: date, wheel and name are printed on it */
+  var D=[["3","בדצמבר","חמישי, 19:00",3],["10","בדצמבר","חמישי, 19:00",5],["17","בדצמבר","חמישי, 19:00",8],["24","בדצמבר","חמישי, 19:00",2]];
+  var st={d:0,w:1,name:"",n:1};
+  var box=$("#dates"),wbox=$("#wheels"),sel=$("#f-date");
+  box.innerHTML=D.map(function(d,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+d[0]+'.12</button>'}).join("");
+  wbox.innerHTML=[1,2,3,4,5,6,7,8].map(function(n){return '<button type="button" data-w="'+n+'" aria-pressed="'+(n===1)+'">'+n+'</button>'}).join("");
+  sel.innerHTML=D.map(function(d,i){return '<option value="'+i+'">'+d[2].split(",")[0]+", "+d[0]+" "+d[1]+'</option>'}).join("");
+  function barcode(seed){var h="",x=seed*9301+49297;for(var i=0;i<34;i++){x=(x*9301+49297)%233280;h+='<i style="width:'+(1+Math.floor(x/233280*3))+'px"></i>'}$("#code").innerHTML=h;$$(".k-code").forEach(function(e){e.innerHTML=h})}
+  function no(){var v=(341+st.d*17+st.w*3)%1000;var nn="מס׳ "+("000000"+(300000+v)).slice(-6);$("#t-no").textContent=nn;$$(".k-no").forEach(function(e){e.textContent=nn});barcode(v+st.w)}
+  function paint(){var d=D[st.d];$("#t-d").textContent=d[0];$("#t-m").textContent=d[1];$("#t-w").textContent=d[2];
+    $("#t-s").textContent=d[3]===1?"נשאר מקום אחד":"נשארו "+d[3]+" מקומות";
+    $("#t-who").textContent="על שם: "+(st.name||"______");$("#t-wh").textContent="גלגל "+st.w;
+    sel.value=st.d;no();
+    var all=function(c,t){$$(c).forEach(function(e){e.textContent=t})};all('.k-d',d[0]);all('.k-m',d[1]);all('.k-w',d[2]);all('.k-s',d[3]===1?'נשאר מקום אחד':'נשארו '+d[3]+' מקומות');all('.k-who','על שם: '+(st.name||'______'));all('.k-wh','גלגל '+st.w);
+    $$("#dates button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.i==st.d)});
+    $$("#wheels button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.w==st.w)});
+    if(st.n>d[3])st.n=d[3];money();}
+  box.addEventListener("click",function(e){var b=e.target.closest("button");if(b){st.d=+b.dataset.i;paint()}});
+  wbox.addEventListener("click",function(e){var b=e.target.closest("button");if(b){st.w=+b.dataset.w;paint()}});
+  $("#t-name").addEventListener("input",function(e){st.name=e.target.value.trim();$("#f-name").value=st.name;paint()});
+  sel.addEventListener("change",function(){st.d=+sel.value;paint()});
+  /* the tear: one sheet of paper is torn along a single ragged line, and both pieces keep that exact line */
+  var ticket=$("#ticket"),dock=$("#dock"),torn=false,busy=false,armed=true,fly=null,G=null;
+  [["d","#t-d"],["m","#t-m"],["w","#t-w"],["who","#t-who"],["wh","#t-wh"],["s","#t-s"],["no","#t-no"],["code","#code"]].forEach(function(p){var e=$(p[1]);if(e)e.classList.add("k-"+p[0])});
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function eo(x){return 1-Math.pow(1-x,3)}
+  function eio(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  function wide(){return matchMedia("(min-width:821px)").matches}
+  function rng(seed){var x=seed;return function(){x=(x*16807)%2147483647;return x/2147483647}}
+  function geom(){
+    var W=ticket.offsetWidth,H=ticket.offsetHeight,w=wide(),st=$("#stub");
+    var N=Math.round((w?H:W)/9),r=rng(20261130),off=[],wm=[],ws=[],v=0;
+    for(var i=0;i<=N;i++){v=v*.8+(r()-.5)*4;off.push(5+v+(r()-.5)*2);wm.push(1+r()*4);ws.push(1.5+r()*5)}
+    return{W:W,H:H,wide:w,x0:st.offsetLeft+st.offsetWidth,y0:st.offsetTop,N:N,off:off,wm:wm,ws:ws};
+  }
+  function lp(g,i,f){var a=i/g.N,o=(a<=f)?g.off[i]:0,t=a*(g.wide?g.H:g.W);return g.wide?[g.x0+o,t]:[t,g.y0+o]}
+  function css(P){return "polygon("+P.map(function(p){return p[0].toFixed(1)+"px "+p[1].toFixed(1)+"px"}).join(",")+")"}
+  function line(g,f){var L=[];for(var i=0;i<=g.N;i++)L.push(lp(g,i,f));return L}
+  function polyMain(g,f){var L=line(g,f);return css(g.wide?[[g.W,0]].concat(L,[[g.W,g.H]]):[[0,0],[g.W,0]].concat(L.slice().reverse()))}
+  function polyStub(g,f){var L=line(g,f);return css(g.wide?[[0,0]].concat(L,[[0,g.H]]):L.concat([[g.W,g.H],[0,g.H]]))}
+  function strip(g,f,n,wd){var A=line(g,f),B=[];for(var i=0;i<=g.N;i++){var k=(i/g.N<=f)?wd[i]:0;B.push([A[i][0]+n[0]*k,A[i][1]+n[1]*k])}
+    return "M"+A.concat(B.reverse()).map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join("L")+"Z"}
+  function rims(g,f){var nm=g.wide?[1,0]:[0,-1],ns=[-nm[0],-nm[1]],a=strip(g,f,nm,g.wm),b=strip(g,f,ns,g.ws);
+    $$(".rm").forEach(function(e){e.setAttribute("d",a)});$$(".rs").forEach(function(e){e.setAttribute("d",b)})}
+  function addRim(){if($(".rim",ticket))return;var NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg");sv.setAttribute("class","rim");sv.setAttribute("aria-hidden","true");
+    ["rm","rs"].forEach(function(c){var pa=document.createElementNS(NS,"path");pa.setAttribute("class",c);sv.appendChild(pa)});ticket.insertBefore(sv,ticket.firstChild)}
+  function setBtn(){$("#tear").textContent=torn?"הכרטיס נקרע, ממלאים פרטים":"קרעו את הכרטיס והזמינו";$("#undo").hidden=!torn}
+  function sizeDock(){var g=geom();dock.style.width=(g.wide?g.x0+8:g.W)+"px";if(torn||busy)dock.style.height=(g.wide?g.H:g.H-g.y0)+"px"}
+  function makeFly(g){
+    var r=ticket.getBoundingClientRect(),w=document.createElement("div");w.className="fly";w.setAttribute("aria-hidden","true");
+    w.style.width=g.W+"px";w.style.height=g.H+"px";
+    var c=ticket.cloneNode(true);c.removeAttribute("id");$$("[id]",c).forEach(function(e){e.removeAttribute("id")});
+    c.classList.add("clone");c.style.cssText="position:absolute;inset:0;margin:0;width:"+g.W+"px;height:"+g.H+"px;transform:none;box-shadow:none";
+    w.appendChild(c);w.style.left=(r.left+r.width/2-g.W/2)+"px";w.style.top=(r.top+r.height/2-g.H/2)+"px";
+    document.body.appendChild(w);return{w:w,c:c}}
+  function land(g){
+    if(fly){var w=fly.w;w.style.transform="none";w.style.position="absolute";w.style.left="0";w.style.top=(g.wide?0:-g.y0)+"px";dock.appendChild(w)}
+    dock.classList.add("landed");torn=true;busy=false;setBtn();
+    setTimeout(function(){var f=$("#f-name");if(f&&!f.value)f.focus({preventScroll:true})},200)}
+  function tear(){
+    if(torn||busy)return;busy=true;G=geom();var g=G;dock.style.height=(g.wide?g.H:g.H-g.y0)+"px";sizeDock();addRim();
+    ticket.style.setProperty("--rx","0deg");ticket.style.setProperty("--ry","0deg");
+    var y0=scrollY,dr=dock.getBoundingClientRect(),y1=Math.max(0,dr.top+y0-Math.max(96,(innerHeight-dr.height)/2));
+    ticket.classList.add("tearing");fly=makeFly(g);var w=fly.w,c=fly.c;
+    var fl=parseFloat(w.style.left),ft=parseFloat(w.style.top);
+    var tx=dr.left-fl,ty=(dr.top+y0-y1)-ft-(g.wide?0:g.y0);
+    $("#tear").textContent="קורעים…";
+    if(reduce){ticket.style.clipPath=polyMain(g,1);c.style.clipPath=polyStub(g,1);rims(g,1);scrollTo({top:y1,behavior:"instant"});ticket.classList.add("torn");land(g);return}
+    var T=2300,t0=performance.now();
+    (function step(now){var t=now-t0,u=clamp(t/T,0,1),f=eio(clamp(t/900,0,1));
+      ticket.style.clipPath=polyMain(g,f);c.style.clipPath=polyStub(g,f);rims(g,f);
+      scrollTo({top:y0+(y1-y0)*eio(clamp((t-350)/(T-350),0,1)),behavior:"instant"});
+      var m=eio(clamp((t-600)/(T-600),0,1)),hinge=g.wide?[g.x0,f*g.H]:[f*g.W,g.y0];
+      var peel=Math.sin(clamp(t/900,0,1)*Math.PI/2)*(1-m),sgn=g.wide?-1:1;
+      w.style.transformOrigin=(m>0?(g.wide?g.x0+"px "+g.H+"px":g.W+"px "+g.y0+"px"):hinge[0].toFixed(1)+"px "+hinge[1].toFixed(1)+"px");
+      w.style.transform="translate("+(tx*m).toFixed(1)+"px,"+(ty*m).toFixed(1)+"px) rotate("+(sgn*5*peel-1*(1-m)*(1-peel)).toFixed(2)+"deg)";
+      if(u<1)requestAnimationFrame(step);else{ticket.classList.add("torn");land(g)}
+    })(t0);
+  }
+  function mend(){torn=false;busy=false;armed=false;ticket.classList.remove("torn");ticket.classList.remove("tearing");ticket.style.clipPath="";
+    var sv=$(".rim",ticket);if(sv)sv.parentNode.removeChild(sv);
+    if(fly){fly.w.parentNode.removeChild(fly.w);fly=null}dock.classList.remove("landed");dock.style.height="";setBtn()}
+  $("#tear").addEventListener("click",tear);
+  $("#undo").addEventListener("click",mend);
+  addEventListener("resize",sizeDock);sizeDock();
+  /* the first scroll down from the ticket tears it */
+  function atTop(){return scrollY<30}
+  addEventListener("wheel",function(e){if(busy){e.preventDefault();return}if(armed&&!torn&&atTop()&&e.deltaY>8){e.preventDefault();tear()}},{passive:false});
+  var ty0=null;
+  addEventListener("touchstart",function(e){ty0=e.touches[0].clientY},{passive:true});
+  addEventListener("touchmove",function(e){if(busy){e.preventDefault();return}if(armed&&!torn&&atTop()&&ty0!==null&&ty0-e.touches[0].clientY>24){e.preventDefault();tear()}},{passive:false});
+  addEventListener("keydown",function(e){var scrollKey=[" ","ArrowDown","PageDown","ArrowUp","PageUp","Home","End"].indexOf(e.key)>-1;
+    if(busy&&scrollKey){e.preventDefault();return}
+    if(armed&&!torn&&atTop()&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)&&[" ","ArrowDown","PageDown"].indexOf(e.key)>-1){e.preventDefault();tear()}});
+  addEventListener("scroll",function(){if(torn&&!busy&&scrollY<40)mend()},{passive:true});
+  /* a little tilt, like paper under the hand */
+  if(!reduce&&matchMedia("(hover:hover)").matches){var wrap=$(".ticket-wrap");
+    wrap.addEventListener("pointermove",function(e){var r=ticket.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ticket.style.setProperty("--ry",(x*5)+"deg");ticket.style.setProperty("--rx",(-y*4)+"deg")});
+    wrap.addEventListener("pointerleave",function(){ticket.style.setProperty("--ry","0deg");ticket.style.setProperty("--rx","0deg")});}
+  /* the receipt follows the group size */
+  function money(){var d=D[st.d];$("#n").textContent=st.n;$("#r-ws").textContent=st.n>1?"סדנה, שלוש שעות, "+st.n+" משתתפים":"סדנה, שלוש שעות";
+    $("#r-w1").textContent=(190*st.n)+" ₪";$("#r-total").textContent=(190*st.n)+" ₪";
+    $("#seat-note").textContent="בערב שנבחר נשארו "+d[3]+(d[3]===1?" מקום":" מקומות")+" מתוך שמונה.";}
+  $("#n-inc").addEventListener("click",function(){if(st.n<D[st.d][3]){st.n++;money()}});
+  $("#n-dec").addEventListener("click",function(){if(st.n>1){st.n--;money()}});
+  /* the wheel */
+  var pull=$("#pull"),glaze="#3b3f45",spin=0;
+  function lerp(a,b,k){return a+(b-a)*k}
+  function profile(s){var pts=[],N=28;for(var i=0;i<=N;i++){var y=i/N;
+      var lump=Math.sqrt(Math.max(0,1-Math.pow(2*y-1,2)))*.78+.06,cone=.44*(1-y*.82)+.06*(y<.1?y*5:1),bowl=.36+.64*Math.pow(y,1.5);
+      pts.push([y,s<.5?lerp(lump,cone,s/.5):lerp(cone,bowl,(s-.5)/.5)]);}
+    return{pts:pts,h:s<.5?lerp(150,290,s/.5):lerp(290,170,(s-.5)/.5),w:s<.5?lerp(150,120,s/.5):lerp(120,170,(s-.5)/.5)}}
+  function drawWheel(){var s=pull.value/100,P=profile(s),cx=300,base=436,pts=P.pts;
+    var right=pts.map(function(p){return [cx+p[1]*P.w,base-p[0]*P.h]}),left=pts.slice().reverse().map(function(p){return [cx-p[1]*P.w,base-p[0]*P.h]});
+    var fin=s>.92;$("#clay").setAttribute("d","M"+right.concat(left).map(function(q){return q.join(",")}).join("L")+"Z");
+    $("#clay").setAttribute("fill",fin?glaze:"#9b8a78");
+    var top=pts[pts.length-1][1]*P.w,rim=$("#rim");rim.setAttribute("cx",cx);rim.setAttribute("cy",base-P.h);rim.setAttribute("rx",top);rim.setAttribute("ry",Math.max(4,top*.2));rim.setAttribute("fill",fin?glaze:"#b8a690");rim.style.filter=fin?"brightness(1.3)":"";
+    var open=Math.max(0,Math.min(1,(s-.55)/.3)),inn=$("#inn");inn.setAttribute("cx",cx);inn.setAttribute("cy",base-P.h+2);inn.setAttribute("rx",top*.82*open);inn.setAttribute("ry",Math.max(0,top*.2*.82*open));inn.setAttribute("fill",fin?"#14161a":"#6f6254");
+    var g="";for(var i=0;i<7;i++){var k=((i+(spin%1))/7),q=pts[Math.min(pts.length-1,Math.floor(k*pts.length))];g+='<ellipse cx="'+cx+'" cy="'+(base-k*P.h)+'" rx="'+(q[1]*P.w)+'" ry="'+(q[1]*P.w*.2)+'" fill="none" stroke="'+(fin?"rgba(255,255,255,.18)":"#4a4036")+'" stroke-width="2" opacity=".4"/>'}
+    $("#lines").innerHTML=g;
+    var hh=s<.5?Math.round(lerp(9,18,s/.5)):Math.round(lerp(18,11,(s-.5)/.5)),ww=s<.5?Math.round(lerp(10,8,s/.5)):Math.round(lerp(8,14,(s-.5)/.5));
+    $("#r-h").textContent=hh+" ס״מ";$("#r-w").textContent=ww+" ס״מ";
+    var name=s<.15?"גוש חימר":s<.45?"מרכזים":s<.75?"פותחים":s<.92?"מושכים דפנות":"קערה";$("#r-st").textContent=name;pull.setAttribute("aria-valuetext",name);}
+  pull.addEventListener("input",drawWheel);
+  $$(".glazes button").forEach(function(b){b.addEventListener("click",function(){glaze=b.dataset.g;$$(".glazes button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});if(+pull.value<93)pull.value=100;drawWheel();})});
+  var seen=false;if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting})},{threshold:.2}).observe($("#wsvg"))}
+  (function loop(){if(seen&&!reduce){spin+=.012;drawWheel()}requestAnimationFrame(loop)})();drawWheel();
+  /* coupon */
+  $("#form").addEventListener("submit",function(e){e.preventDefault();$("#sent").textContent="זה דף קונספט, ולכן לא נשלח דבר."});
+  paint();
+  var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12}):null;
+  $$(".rise").forEach(function(el,i){el.style.transitionDelay=(i%4)*70+"ms";io?io.observe(el):el.classList.add("in")});
+  var v=$("#film-v");if(v&&"IntersectionObserver" in window&&!reduce){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause()})},{threshold:.4}).observe(v)}
+})();
+</script>
+</body>
+</html>

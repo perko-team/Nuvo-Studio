@@ -1,0 +1,67 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><style>
+@font-face{font-family:G;font-weight:400;src:url(file:///home/user/djai/docs/works/foreman/fonts/Geist-400.woff2)}
+@font-face{font-family:G;font-weight:500;src:url(file:///home/user/djai/docs/works/foreman/fonts/Geist-500.woff2)}
+@font-face{font-family:G;font-weight:600;src:url(file:///home/user/djai/docs/works/foreman/fonts/Geist-600.woff2)}
+@font-face{font-family:G;font-weight:700;src:url(file:///home/user/djai/docs/works/foreman/fonts/Geist-700.woff2)}
+@font-face{font-family:M;font-weight:400;src:url(file:///home/user/djai/docs/works/foreman/fonts/GeistMono-400.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#0C0E0D;font-family:G,Arial,sans-serif;color:#EEF1EA}
+.sc{position:absolute;inset:0;opacity:0}
+.big{font-weight:600;letter-spacing:-.045em;line-height:1}
+.mk{display:block;overflow:hidden}.mk span{display:block}
+.panel{position:absolute;background:#151917;border-radius:10px}
+.st{display:grid;grid-template-columns:22px 1fr auto;gap:14px;align-items:center;padding:12px 16px;background:#1E2420;border-radius:8px;font-size:22px}
+.dot{width:14px;height:14px;border-radius:50%;background:#2A322D}
+code{font-family:M,monospace;font-size:21px;color:#9BA59C;display:block;line-height:1.9}
+code b{color:#EEF1EA;font-weight:400}
+.pill{padding:4px 14px;border-radius:999px;background:#2A322D;font-size:19px;font-weight:500}
+.row{display:grid;grid-template-columns:300px 1fr auto;gap:18px;align-items:center;padding:0 22px;height:92px;background:#151917;border-radius:10px}
+.row b{font-size:30px;font-weight:600;letter-spacing:-.02em}
+</style></head><body>
+<div class="sc" id="s1"><div style="position:absolute;left:96px;top:130px"><div class="mk"><span class="big" id="a1" style="font-size:132px">Invoices.</span></div><div class="mk"><span class="big" id="a2" style="font-size:132px;color:#9BA59C">Tickets.</span></div><div class="mk"><span class="big" id="a3" style="font-size:132px;color:#C8F560">Handled.</span></div></div></div>
+<div class="sc" id="s2">
+  <div class="panel" id="task" style="left:96px;top:80px;width:1088px;height:92px;padding:0 28px;display:flex;align-items:center;font-size:30px"><span id="typed"></span><i id="cur" style="display:inline-block;width:3px;height:36px;background:#C8F560;margin-left:4px"></i></div>
+  <div style="position:absolute;left:96px;top:208px;width:1088px;display:grid;gap:12px" id="steps">
+    <div class="st"><span class="dot"></span><span>Pull 214 invoices from QuickBooks</span><span style="color:#9BA59C">read</span></div>
+    <div class="st"><span class="dot"></span><span>Match each to a Stripe payout</span><span style="color:#9BA59C">read</span></div>
+    <div class="st"><span class="dot"></span><span>Flag mismatches over $50</span><span style="color:#9BA59C">review</span></div>
+    <div class="st"><span class="dot"></span><span>Draft reminders for the unpaid</span><span style="color:#9BA59C">send</span></div>
+  </div>
+  <div class="panel" style="left:96px;top:520px;width:1088px;height:150px;padding:14px 22px;overflow:hidden" id="logp"><code id="l1"><b>12:01:04</b> quickbooks.list_invoices 214</code><code id="l2"><b>12:01:06</b> stripe.list_payouts 198</code><code id="l3"><b>12:01:09</b> match 211 of 214</code></div>
+</div>
+<div class="sc" id="s3"><div class="big" id="b0" style="position:absolute;left:96px;top:70px;font-size:64px">Four agents, one afternoon.</div>
+  <div style="position:absolute;left:96px;top:190px;width:1088px;display:grid;gap:12px" id="rows">
+    <div class="row"><b>Invoice agent</b><span style="font-size:24px;color:#9BA59C">Reconciled 214 invoices</span><span class="pill" style="background:rgba(242,184,75,.16);color:#F2B84B">3 flagged</span></div>
+    <div class="row"><b>Support agent</b><span style="font-size:24px;color:#9BA59C">Answered 38 tickets</span><span class="pill" style="background:rgba(94,214,168,.16);color:#5ED6A8">Done</span></div>
+    <div class="row"><b>Scheduling agent</b><span style="font-size:24px;color:#9BA59C">Booked 12 site visits</span><span class="pill" style="background:rgba(94,214,168,.16);color:#5ED6A8">Done</span></div>
+    <div class="row"><b>Collections agent</b><span style="font-size:24px;color:#9BA59C">Followed up on 9 invoices</span><span class="pill" id="wf">Waiting for you</span></div>
+  </div></div>
+<div class="sc" id="s4"><div class="panel" id="card" style="left:260px;top:150px;width:760px;height:380px;padding:40px;background:#1E2420">
+  <div class="big" id="ct" style="font-size:54px">9 reminders are ready</div><div id="cs" style="font-size:26px;color:#9BA59C;margin-top:14px">3 mismatches are flagged for you. Nothing has left the building.</div>
+  <div style="display:flex;gap:12px;margin-top:44px"><div id="ok" style="padding:20px 34px;border-radius:8px;background:#C8F560;color:#0C0E0D;font-size:28px;font-weight:600">Approve and send</div><div style="padding:20px 34px;border-radius:8px;background:#2A322D;font-size:28px;font-weight:600">Edit</div></div></div></div>
+<div class="sc" id="s5" style="background:#C8F560"><div class="big" id="e1" style="position:absolute;left:96px;top:210px;font-size:190px;color:#0C0E0D">Foreman</div><div id="e2" style="position:absolute;left:100px;top:440px;font-size:46px;font-weight:500;color:#0C0E0D">Book a demo</div></div>
+<script>
+const $=id=>document.getElementById(id);const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const e3=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const TASK="Reconcile this week's 214 invoices against Stripe.";
+const dots=[...document.querySelectorAll('#steps .dot')];
+window.render=function(t){
+ [[0,2.6,'s1'],[2.4,7.2,'s2'],[7.0,10.4,'s3'],[10.2,13.2,'s4'],[13,15.5,'s5']].forEach(([a,b,id])=>$(id).style.opacity=(t>=a&&t<b)?1:0);
+ // s1
+ [['a1',.2],['a2',.7],['a3',1.2]].forEach(([id,d])=>{const k=e3(seg(t,d,d+.8));$(id).style.transform=`translateY(${(1-k)*160}px)`});
+ // s2
+ const n=Math.floor(seg(t,2.8,4.6)*TASK.length);$('typed').textContent=TASK.slice(0,n);$('cur').style.opacity=(Math.floor(t*2)%2)?1:.2;
+ const sy=[4.8,5.4,6.0,6.5];dots.forEach((d,i)=>{const on=t>=sy[i];d.style.background=on?(i==2?'#F2B84B':'#5ED6A8'):'#2A322D'});
+ [['l1',5.0],['l2',5.5],['l3',6.0]].forEach(([id,d])=>{$(id).style.opacity=e3(seg(t,d,d+.3))});
+ $('steps').style.opacity=e3(seg(t,4.4,5));$('logp').style.opacity=e3(seg(t,4.8,5.4));
+ // s3
+ const rows=[...document.querySelectorAll('#rows .row')];rows.forEach((r,i)=>{const k=e3(seg(t,7.3+i*.25,8+i*.25));r.style.opacity=k;r.style.transform=`translateY(${(1-k)*40}px)`});
+ $('b0').style.opacity=e3(seg(t,7.1,7.7));
+ // s4
+ const k4=e3(seg(t,10.3,11.1));$('card').style.transform=`translateY(${(1-k4)*120}px) scale(${.96+.04*k4})`;$('card').style.opacity=k4;
+ const ap=t>=12.1;$('ok').style.background=ap?'#5ED6A8':'#C8F560';$('ok').textContent=ap?'Sent':'Approve and send';
+ $('ct').textContent=ap?'9 reminders sent':'9 reminders are ready';$('cs').textContent=ap?'Logged in the audit trail, with undo for 10 minutes.':'3 mismatches are flagged for you. Nothing has left the building.';
+ // s5
+ const k5=e3(seg(t,13.1,13.9));$('e1').style.transform=`translateY(${(1-k5)*120}px)`;$('e1').style.opacity=k5;$('e2').style.opacity=e3(seg(t,13.8,14.4));
+}
+</script></body></html>

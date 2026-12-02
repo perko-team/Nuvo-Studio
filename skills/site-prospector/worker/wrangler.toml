@@ -1,0 +1,18 @@
+name = "client-previews"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+preview_urls = false
+
+# Create the namespace once:  npx wrangler kv namespace create PREVIEWS
+# then paste the printed id below.
+[[kv_namespaces]]
+binding = "PREVIEWS"
+id = "8d2fbfd8495241729c0781314c3193fc"
+
+[vars]
+DEFAULT_EXPIRY_DAYS = "7"
+# WhatsApp number (digits, international format) for the "talk to me" button in the banner.
+CONTACT_WA = "972553068678"
+
+# Secret (never in this file):  npx wrangler secret put ADMIN_KEY

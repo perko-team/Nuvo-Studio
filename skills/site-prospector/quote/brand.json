@@ -1,0 +1,39 @@
+{
+  "name": "Nuvo Studio",
+  "tagline": "Websites & video, built with precision",
+  "tone": [
+    "מקצועי ואמין",
+    "מודרני וטכנולוגי",
+    "יוקרתי ומינימליסטי"
+  ],
+  "colors": {
+    "navy": "#0F1B3D",
+    "navy_2": "#1A2951",
+    "navy_3": "#243564",
+    "white": "#FFFFFF",
+    "accent": "#FF6A1F",
+    "mist": "#B9C2DB"
+  },
+  "fonts": {
+    "all": "Google Sans",
+    "weights": [
+      400,
+      500,
+      700
+    ],
+    "license": "OFL, Google Fonts",
+    "fallback": "Arial, sans-serif"
+  },
+  "quote_defaults": {
+    "color": "#FF6A1F",
+    "navy": "#0F1B3D",
+    "font": "Google Sans",
+    "logo": "assets/logo-dark.svg",
+    "logo_wide": "assets/logo-wide.svg"
+  },
+  "radius": {
+    "card": "16px",
+    "large": "16px"
+  },
+  "usage": "נייבי מוביל (60%), לבן נותן אוויר (30%), כתום רק לפעולות ולסכום (10%). פונט אחד: Google Sans."
+}
