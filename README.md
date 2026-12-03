@@ -6,6 +6,7 @@
 
 - `site/` - האתר של הסטודיו (דף נחיתה בעברית, פורטפוליו עם דפים וסרטונים). פורסים עם GitHub Pages: Settings, Pages, Branch `main`, תיקייה `/site`.
 - `skills/site-prospector/` - סקיל Claude שמוצא לקוחות: סורק Google Maps, בודק אתרים, בונה פריוויו לעסקים שאושרו, מעלה אותו לקישור מוגן ומכין הודעה והצעת מחיר. כולל מודולי עיצוב (`design/`), הוראות לסאב-אג'נטים (`agents.md`) והמחירון (`pricing.json`).
+- `skills/unslop/` - סקיל שמנקה סימני "סלופ" (מראה שנבנה אוטומטית) מממשקים ואתרים. רץ אחרי כל סבב בנייה. מאת Damir Sokolovsky, CC BY 4.0.
 - `skills/hebrew-quote-pdf/` - הצעות מחיר ב-PDF בעברית, בעיצוב המותג.
 - `preview-worker/` - Cloudflare Worker שמארח את קישורי הפריוויו (טוקן אקראי, סיסמה, תוקף, ביטול מיידי). פורסים לפי `preview-worker/README.md`.
 
