@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיפרה & ג'מיל, מסעדת בשרים בהרצליה</title>
+<meta name="description" content="טיוטת עיצוב לדוגמה לדף של שיפרה & ג'מיל, מסעדת גריל בהרצליה הילס. לא אושרה על ידי העסק.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#0e0e0e; --raised:#161615; --raised-2:#1f1e1c;
+  --text:#ecebe8; --text-2:rgba(236,235,232,.72); --text-3:rgba(236,235,232,.64);
+  --ember:#d4a24c; --ember-ink:#17120a; --ember-hover:#e3b565;
+  --gut:clamp(20px,5vw,72px); --nav-h:72px;
+  --r-ctl:8px; --r-img:12px; --r-card:16px;
+  --serif:'Frank Ruhl Libre','David Libre',Georgia,serif;
+  --sans:'Assistant','Heebo',system-ui,sans-serif;
+  --s-small:.875rem; --s-body:clamp(1.0625rem,1rem + .2vw,1.1875rem); --s-lead:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --s-h2:clamp(2.25rem,1.4rem + 3vw,4rem); --s-display:clamp(3.5rem,2rem + 8vw,9rem);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:var(--s-body);line-height:1.6;font-weight:300;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+::selection{background:var(--ember);color:var(--ember-ink)}
+.num{font-variant-numeric:tabular-nums}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--ember);color:var(--ember-ink);border:0;border-radius:var(--r-ctl);font:600 1.0625rem/1 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .2s,transform .15s var(--ease)}
+.btn:hover{background:var(--ember-hover)}
+.btn:active{transform:translateY(1px)}
+.link{font-weight:400;text-underline-offset:6px;text-decoration-thickness:1px;transition:color .2s}
+.link:hover{color:var(--ember)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:10;height:var(--nav-h);display:flex;align-items:center;gap:32px;padding-inline:var(--gut);background:rgba(14,14,14,.92)}
+.nav .mark{font:400 1.5rem/1 var(--serif);text-decoration:none;margin-inline-end:auto;letter-spacing:0}
+.nav a.l{text-decoration:none;font-size:1rem;color:var(--text-2);transition:color .2s}
+.nav a.l:hover{color:var(--text)}
+.nav .btn{min-height:40px;padding:0 20px;font-size:1rem}
+.status{display:flex;align-items:center;gap:8px;font-size:var(--s-small);color:var(--text-2)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--text-3)}
+.status.open i{background:var(--ember)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:calc(var(--nav-h) + 48px) var(--gut) clamp(48px,8vw,96px);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero::after{content:'';position:absolute;inset:0;background:rgba(14,14,14,.58)}
+.hero .in{position:relative;z-index:1;max-width:46rem}
+.hero h1{font-size:var(--s-display);font-weight:300;line-height:.95}
+.hero .lead{font-size:var(--s-lead);color:var(--text-2);margin-top:32px;max-width:28em;line-height:1.5}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:24px 32px;margin-top:40px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes fade{from{opacity:0}}
+.js .hero img{animation:fade 1.4s var(--ease) backwards}
+.js .hero .in>*{animation:rise .9s var(--ease) backwards}
+.js .hero .in>*:nth-child(2){animation-delay:.12s}.js .hero .in>*:nth-child(3){animation-delay:.24s}.js .hero .in>*:nth-child(4){animation-delay:.36s}
+
+/* sections */
+section{padding:clamp(80px,10vw,144px) var(--gut)}
+.wrap{max-width:none}
+h2{font-size:var(--s-h2);font-weight:300}
+
+/* story */
+.story .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:0 32px;align-items:center}
+.story .txt{grid-column:1/7}
+.story .pic{grid-column:8/-1;border-radius:var(--r-img);overflow:hidden;aspect-ratio:4/5}
+.story .pic img{width:100%;height:100%;object-fit:cover}
+.story p{margin-top:24px;max-width:30em;color:var(--text-2)}
+.story q{display:block;margin-top:40px;font:300 clamp(1.5rem,1.2rem + 1.2vw,2.25rem)/1.3 var(--serif);quotes:none;max-width:20em}
+.story cite{display:block;margin-top:16px;font-style:normal;font-size:var(--s-small);color:var(--text-3)}
+
+/* menu */
+.menu{background:var(--raised)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.menu-head p{max-width:24em;color:var(--text-2)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 56px;margin-top:72px}
+.cat h3{font-size:1.5rem;font-weight:400;color:var(--ember);margin-bottom:24px}
+.cat ul{list-style:none}
+.cat li{padding:12px 0;font:300 clamp(1.5rem,1.1rem + 1.1vw,2.25rem)/1.15 var(--serif)}
+.cat li b{font-weight:300}
+.cat li span{display:block;font:300 1rem/1.4 var(--sans);color:var(--text-2);margin-top:4px}
+.cat .note{margin-top:16px;font-size:var(--s-small);color:var(--text-3)}
+.cat.hl{grid-column:1/-1;background:var(--raised-2);padding:32px;border-radius:var(--r-card);display:flex;justify-content:space-between;align-items:baseline;gap:24px 48px;flex-wrap:wrap}
+.cat.hl h3{margin:0}
+.cat.hl p{max-width:36em;font-size:var(--s-lead)}
+.cat.hl p{color:var(--text-2)}
+
+/* booking */
+.book .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:0 32px;align-items:start}
+.book .intro{grid-column:1/6}
+.book .intro p{margin-top:24px;color:var(--text-2);max-width:26em}
+.book .pic{margin-top:40px;border-radius:var(--r-img);overflow:hidden;aspect-ratio:16/10;max-width:26rem}
+.book .pic img{width:100%;height:100%;object-fit:cover}
+.panel{grid-column:7/-1;background:var(--raised);padding:clamp(24px,3vw,40px);border-radius:var(--r-card)}
+.grp{margin:0 0 32px}
+.lg{font:400 1.5rem/1.1 var(--serif);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.chip span{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 16px;background:var(--raised-2);color:var(--text);border-radius:var(--r-ctl);font-weight:400;font-size:1rem;transition:background-color .2s,color .2s}
+.chip:hover span{background:#2a2927}
+.chip input:checked+span{background:var(--text);color:var(--bg)}
+.chip input:focus-visible+span{outline:2px solid var(--ember);outline-offset:2px}
+.chip input:disabled+span{opacity:.35}
+.sum{font:300 1.5rem/1.35 var(--serif);min-height:2.7em}
+.panel .btn{margin-top:16px}
+.panel .fine{margin-top:16px;font-size:var(--s-small);color:var(--text-3)}
+
+/* band */
+.band{height:clamp(240px,32vw,460px);overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.pic2{border-radius:var(--r-img);overflow:hidden;aspect-ratio:21/9}
+.pic2 img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+/* visit */
+.visit{background:var(--raised)}
+.visit .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:0 32px}
+.visit h2{grid-column:1/6}
+.facts{grid-column:7/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px 32px}
+.facts h3{font:600 var(--s-small)/1.2 var(--sans);color:var(--ember);margin-bottom:8px}
+.facts p{color:var(--text-2)}
+.tel{display:inline-block;margin-top:24px;font:300 clamp(2rem,3vw,2.75rem)/1 var(--serif);text-decoration:none;direction:ltr;transition:color .2s}
+.tel:hover{color:var(--ember)}
+.rate{margin-top:40px;color:var(--text-2)}
+
+/* footer */
+.foot{padding:48px var(--gut) 32px;font-size:1rem;color:var(--text-3);line-height:1.7}
+.foot .draft{color:var(--text-2);max-width:44em}
+.foot details{margin-top:16px}
+.foot summary{cursor:pointer;padding:8px 0;display:inline-block}
+.credits{margin-top:8px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 40px;list-style:none}
+.credits a{color:var(--text-2)}
+.foot .base{margin-top:32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  :root{--nav-h:64px}
+  .nav a.l,.status{display:none}
+  .story .wrap,.book .wrap,.visit .wrap{display:block}
+  .story .pic{margin-top:40px;aspect-ratio:4/3}
+  .cols{grid-template-columns:1fr;gap:40px}
+  .panel{margin-top:40px}
+  .facts{margin-top:40px;grid-template-columns:1fr}
+  .credits{grid-template-columns:1fr}
+  .hero{min-height:92svh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .js .hero img,.js .hero .in>*{animation:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav">
+  <a class="mark" href="#top">שיפרה &amp; ג'מיל</a>
+  <a class="l" href="#story">הסיפור</a>
+  <a class="l" href="#menu">התפריט</a>
+  <a class="l" href="#visit">הגעה</a>
+  <span class="status" id="status" aria-live="polite"><i></i><span id="statusT">שעות לפי מידע שמצאנו</span></span>
+  <a class="btn" href="#book">הזמנת שולחן</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <img src="img/hero.jpg" alt="גחלים לוהטות עם אפר לבן, תקריב" width="1800" height="1202">
+  <div class="in">
+    <h1 id="h1">שיפרה &amp; ג'מיל</h1>
+    <p class="lead">מסעדת גריל כשרה בהרצליה הילס: בשרים על האש, סלטים עיראקיים ולאפות חמות מהטאבון. ההמשך המשפחתי של שווארמת ג'מיל.</p>
+    <div class="acts">
+      <a class="btn" href="#book">הזמנת שולחן</a>
+      <a class="link" href="#menu">לתפריט</a>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="h-story">
+  <div class="wrap">
+    <div class="txt">
+      <h2 id="h-story" class="rv">מהשווארמה של סבא ג'מיל לגריל של הנכד</h2>
+      <p class="rv">ג'מיל ושיפרה פתחו שווארמה בהרצליה, מורשת משפחתית עיראקית של עשורים רבים. הנכד לירוי לקח אותה צעד קדימה, למסעדת בשרים עם אש גלויה, בפנים ובפטיו.</p>
+      <q class="rv">בשבילנו זו לא מסעדה, זו ההמשכיות של הבית.</q>
+      <cite class="rv">לירוי, כפי שצוטט בכיפה</cite>
+    </div>
+    <div class="pic rv"><img src="img/fire.jpg" alt="להבות מעל בריקטים של פחם" width="1800" height="1200" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="h-menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <div><h2 id="h-menu" class="rv">מה על האש</h2></div>
+      <p class="rv">התפריט לפי מידע שמצאנו, והמחירים בטלפון. התפריט המלא ישתנה עם הבעלים.</p>
+    </div>
+    <div class="cols">
+      <div class="cat hl rv">
+        <h3>פתיחת שולחן</h3>
+        <p>כ-15 סלטים עיראקיים שמוכנים בבית, ולאפות חמות מהטאבון, עם מילוי חוזר.</p>
+      </div>
+      <div class="cat rv">
+        <h3>התחלות</h3>
+        <ul>
+          <li><b>הלחמג'ון של שפרה</b></li>
+          <li><b>חומוס</b></li>
+          <li><b>חציל בלאדי</b></li>
+          <li><b>כרובית קריספית</b></li>
+          <li><b>פלאפל</b></li>
+        </ul>
+      </div>
+      <div class="cat rv">
+        <h3>על האש</h3>
+        <ul>
+          <li><b>אנטריקוט</b></li>
+          <li><b>פילה</b></li>
+          <li><b>חלוויאת</b></li>
+          <li><b>חזה אווז</b></li>
+          <li><b>סטייק מיושן</b></li>
+          <li><b>קז'ואל</b><span>פרגית, קבב עיראקי, כבד, לבבות</span></li>
+          <li><b>שווארמה</b></li>
+        </ul>
+      </div>
+      <div class="cat rv">
+        <h3>לסיום</h3>
+        <ul>
+          <li><b>הבקלאווה של שיפרה</b></li>
+          <li><b>עוגת שוקולד</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band rv"><img src="img/marble.jpg" alt="פרוסות בקר משויש על מגש" width="1800" height="1201" loading="lazy"></div>
+
+<section class="book" id="book" aria-labelledby="h-book">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="h-book" class="rv">בחרו מתי ובכמה</h2>
+      <p class="rv">בחרו יום, שעה וכמה אתם, והסיכום מתעדכן. הכפתור רק מחייג למסעדה.</p>
+      <div class="pic rv"><img src="img/candle.jpg" alt="כוס יין אדום ונר על שולחן" width="1200" height="1800" loading="lazy" style="object-position:center 60%"></div>
+    </div>
+    <div class="panel rv" role="group" aria-label="הזמנת שולחן">
+      <div class="grp"><p class="lg">כמה אתם</p><div class="chips" id="g"></div></div>
+      <div class="grp"><p class="lg">איזה יום</p><div class="chips" id="d"></div></div>
+      <div class="grp"><p class="lg">באיזו שעה</p><div class="chips" id="t"></div></div>
+      <p class="sum" id="sum" aria-live="polite"></p>
+      <a class="btn" id="call" href="tel:0796111999">חייגו להזמנה</a>
+      <p class="fine">אין כאן מערכת הזמנות, והשעות להמחשה בלבד. ימי הפתיחה לפי מידע שמצאנו, ויעודכנו עם הבעלים.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="h-visit">
+  <div class="wrap">
+    <h2 id="h-visit" class="rv">איך מגיעים</h2>
+    <div class="facts rv">
+      <div><h3>כתובת</h3><p>אריק איינשטיין 1<br>הרצליה הילס</p></div>
+      <div><h3>שעות</h3><p>ראשון עד חמישי 12:00 עד 23:30<br>מוצאי שבת 20:30 עד 23:30</p></div>
+      <div><h3>בדרך</h3><p>כארבע דקות הליכה מתחנת הרכבת. חניון תת-קרקעי במתחם.</p></div>
+      <div><h3>כשרות</h3><p>בהשגחת רבנות הרצליה</p></div>
+      <div style="grid-column:1/-1">
+        <a class="tel num" href="tel:0796111999">079-611-1999</a>
+        <p class="rate">בגוגל 4.5, מעל 2,000 ביקורות.</p>
+        <p style="margin-top:24px"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=%D7%A9%D7%99%D7%A4%D7%A8%D7%94+%D7%92%27%D7%9E%D7%99%D7%9C+%D7%90%D7%A8%D7%99%D7%A7+%D7%90%D7%99%D7%99%D7%A0%D7%A9%D7%98%D7%99%D7%99%D7%9F+1+%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94" rel="noopener">פתחו במפות</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="draft">טיוטת עיצוב לדוגמה, לא אושרה על ידי העסק. הכתובת, השעות, הכשרות, התפריט, הטלפון ודירוג גוגל (מהמפות) לפי מידע שמצאנו, לאימות מול הבעלים. בחלק מהמקורות מופיע טלפון נוסף. התמונות להמחשה בלבד ואינן של המסעדה.</p>
+  <details><summary>קרדיטים לצילומים</summary>
+  <ul class="credits">
+    <li><a href="https://commons.wikimedia.org/wiki/File:Embers_01.JPG" rel="noopener"><bdi dir="ltr">Embers 01</bdi></a> מאת <bdi dir="ltr">Jens Buurgaard Nielsen</bdi>, נחלת הכלל</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Charcoal_grill_(5650509834).jpg" rel="noopener"><bdi dir="ltr">Charcoal grill (5650509834)</bdi></a> מאת <bdi dir="ltr">Håkan Dahlström</bdi>, <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener"><bdi dir="ltr">CC BY 2.0</bdi></a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Raw_Japanese_beef_2018-12-27.jpg" rel="noopener"><bdi dir="ltr">Raw Japanese beef 2018-12-27</bdi></a> מאת <bdi dir="ltr">Nesnad</bdi>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener"><bdi dir="ltr">CC BY 4.0</bdi></a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Glass_of_red_wine.jpg" rel="noopener"><bdi dir="ltr">Glass of red wine</bdi></a> מאת <bdi dir="ltr">Photos Public Domain</bdi>, נחלת הכלל</li>
+  </ul></details>
+  <div class="base"><span>דף נחיתה לדוגמה</span><span>2026</span></div>
+</footer>
+
+<script>
+(function(){
+  // reveal on scroll
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  // hours: Sun-Thu 12:00-23:30, Sat 20:30-23:30, Fri closed (per press, to verify)
+  var HE=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+  function hours(dow){ if(dow===5) return null; if(dow===6) return [20.5,23.5]; return [12,23.5]; }
+  function il(){ var p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()); var o={}; p.forEach(function(x){o[x.type]=x.value}); var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}; return {dow:map[o.weekday],h:(+o.hour%24)+(+o.minute)/60}; }
+  function pad(n){return n<10?'0'+n:''+n}
+  function fmt(h){var m=Math.round((h%1)*60);return pad(Math.floor(h))+':'+pad(m)}
+  var st=document.getElementById('status'), stT=document.getElementById('statusT');
+  try{
+    var n=il(), r=hours(n.dow);
+    if(r && n.h>=r[0] && n.h<r[1]){ st.classList.add('open'); stT.textContent='לפי השעות שמצאנו: פתוח עד '+fmt(r[1]); }
+    else if(r && n.h<r[0]){ stT.textContent='לפי השעות שמצאנו: נפתח ב-'+fmt(r[0]); }
+    else { stT.textContent='לפי השעות שמצאנו: סגור כרגע'; }
+  }catch(e){}
+
+  // booking panel
+  var gEl=document.getElementById('g'), dEl=document.getElementById('d'), tEl=document.getElementById('t'), sum=document.getElementById('sum');
+  var state={g:2,d:null,t:null};
+  function chip(name,val,label,checked,disabled){
+    var l=document.createElement('label'); l.className='chip';
+    var i=document.createElement('input'); i.type='radio'; i.name=name; i.value=val; if(checked) i.checked=true; if(disabled) i.disabled=true;
+    var s=document.createElement('span'); s.textContent=label; l.appendChild(i); l.appendChild(s); return l;
+  }
+  [1,2,3,4,5,6,'7+'].forEach(function(n){ gEl.appendChild(chip('g',n,String(n),n===2)); });
+  var days=[]; var base=new Date();
+  for(var k=0;k<10 && days.length<7;k++){ var d=new Date(base.getTime()+k*864e5); var dow=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Jerusalem'})).getDay(); if(dow===5) continue; days.push({dow:dow,date:new Date(d.toLocaleString('en-US',{timeZone:'Asia/Jerusalem'})),k:k}); }
+  days.forEach(function(x,idx){ var lab=(x.k===0?'היום':(x.k===1?'מחר':HE[x.dow]))+' '+x.date.getDate()+'.'+(x.date.getMonth()+1); dEl.appendChild(chip('d',idx,lab,idx===0)); });
+  state.d=0;
+  function slots(dow){ var r=hours(dow), out=[]; var st=Math.ceil(r[0]); if(dow===6){ out=[20.5,21.5]; } else { for(var h=12;h<=22;h++) out.push(h); } return out; }
+  function drawTimes(){ tEl.innerHTML=''; var x=days[state.d]; slots(x.dow).forEach(function(h,i){ var past=false; if(x.k===0){ try{ past=h<=il().h }catch(e){} } tEl.appendChild(chip('t',h,fmt(h),false,past)); }); state.t=null; render(); }
+  function render(){
+    var x=days[state.d], g=state.g;
+    var who=g==='7+'?'7 סועדים או יותר':(g==1?'סועד אחד':g+' סועדים');
+    var when=(x.k===0?'היום':(x.k===1?'מחר':'ביום '+HE[x.dow]))+' '+x.date.getDate()+'.'+(x.date.getMonth()+1);
+    sum.textContent= state.t===null ? who+', '+when+'. בחרו שעה.' : who+', '+when+', בשעה '+fmt(state.t);
+  }
+  document.addEventListener('change',function(e){
+    var t=e.target; if(!t||t.tagName!=='INPUT') return;
+    if(t.name==='g'){ state.g=t.value==='7+'?'7+':+t.value; render(); }
+    if(t.name==='d'){ state.d=+t.value; drawTimes(); }
+    if(t.name==='t'){ state.t=+t.value; render(); }
+  });
+  drawTimes();
+})();
+</script>
+</body>
+</html>
