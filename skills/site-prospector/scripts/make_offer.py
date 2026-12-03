@@ -16,7 +16,7 @@ QUOTE = HERE.parent / "quote" / "scripts" / "make_quote.py"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--client", required=True)
-    ap.add_argument("--package", required=True, choices=["base", "business", "full"])
+    ap.add_argument("--package", required=True, choices=["base", "business", "full", "premium"])
     ap.add_argument("--contact", default="")
     ap.add_argument("--preview-url", default="")
     ap.add_argument("--early-bird", action="store_true", help="add the quick-close discount line")
